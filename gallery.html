@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Super Fruit Valley Padang Besar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Gallery</h1>
+    <p>Super Fruit Valley - Our Farm & Produce</p>
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+    <div class="card">
+      <h2>Gallery</h2>
+      <div class="grid" id="galleryGrid">
+        <!-- Images will appear here -->
+        <!-- Placeholder images - replace src with your pictures -->
+        <div class="gallery-item">
+          <img src="Web Design 1/image/Lemon.jpeg" alt="Lemon">
+          <h3>Lemon</h3>
+        </div>
+        <div class="gallery-item">
+          <img src="Web Design 1/image/Fig Fruit.jpeg" alt="Fig Fruit">
+          <h3>Fig Fruit</h3>
+        </div>
+        <div class="gallery-item">
+          <img src="Web Design 1/image/Gac Fruit.jpeg" alt="Gac Fruit">
+          <h3>Gac Fruit</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2024 Super Fruit Valley, Chuping, Perlis. All rights reserved. | Owned by Robin Lim</p>
+  </footer>
+
+  <script>
+    const imageUpload = document.getElementById('imageUpload');
+    const imagePreview = document.getElementById('imagePreview');
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    imageUpload.addEventListener('change', function(e) {
+      Array.from(e.target.files).forEach(file => {
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            galleryItem.innerHTML = `
+              <img src="${e.target.result}" alt="${file.name}">
+              <h3>${file.name}</h3>
+            `;
+            imagePreview.appendChild(galleryItem);
+            // Optionally append to main gallery
+            galleryGrid.appendChild(galleryItem.cloneNode(true));
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
